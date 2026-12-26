@@ -1,0 +1,71 @@
+{
+  "status": "ok",
+  "totalResults": 5,
+  "articles": [
+    {
+      "source": {
+        "id": "bbc-news",
+        "name": "BBC News"
+      },
+      "author": "BBC News",
+      "title": "Newspaper headlines: 'This is for the kiddies' and 'Benefits and pensions chaos'",
+      "description": "The Princess of Wales opening up on her \"cancer battle\" and a cyber incident hitting the pensions department lead Saturday's papers.",
+      "url": "https://www.bbc.co.uk/news/articles/ck792l9q07xro",
+      "urlToImage": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/71d1/live/110ecd50-eabc-11f1-a094-5fdc692f3e33.jpg",
+      "publishedAt": "2026-11-28T00:38:55.241Z",
+      "content": "Image caption, The Times says \"all schools must book time to read for pleasure\", writing that Education Secretary Lucy Powell will announce new guidance in Parliament on Monday. \"All primary schools … [+165 chars]"
+    },
+    {
+      "source": {
+        "id": "bbc-news",
+        "name": "BBC News"
+      },
+      "author": "BBC News",
+      "title": "Charity set up in Captain Sir Tom Moore's name bids to be struck off",
+      "description": "The charity is now known as the 1189808 Foundation, having dropped the late fundraiser's name.",
+      "url": "https://www.bbc.co.uk/news/articles/c6jeqyqzy1y7o",
+      "urlToImage": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/7337/live/caba0040-a77e-11ef-a968-c7efee733ac0.jpg",
+      "publishedAt": "2026-11-27T21:26:30.141Z",
+      "content": "A charity set up by the family of renowned pandemic fundraiser Capt Sir Tom Moore has applied to be struck off.\r\nThe charity is now known as the 1189808 Foundation, having dropped Sir Tom's name at t… [+1328 chars]"
+    },
+    {
+      "source": {
+        "id": "bbc-news",
+        "name": "BBC News"
+      },
+      "author": "BBC News",
+      "title": "Sunderland teen Beau-Jack Mensforth blackmailed girls to self-harm",
+      "description": "Beau-Jack Mensforth is jailed for preying on nine girls, the youngest aged 12, across the world.",
+      "url": "https://www.bbc.co.uk/news/articles/c3pw4ypkldpzo",
+      "urlToImage": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/ca25/live/3f50b590-ea60-11f1-a094-5fdc692f3e33.jpg",
+      "publishedAt": "2026-11-27T17:47:14.895Z",
+      "content": "A victim from the USA said she was 16 when she was \"lured\" into Mensforth's \"online child predator group\".\r\nHaving been forced to harm herself, the pictures of her \"mutilated\" body then got thousands… [+1547 chars]"
+    },
+    {
+      "source": {
+        "id": "bbc-news",
+        "name": "BBC News"
+      },
+      "author": "BBC News",
+      "title": "Dec Donnelly says I'm a Celebrity tension 'became much bigger deal than it should have'",
+      "description": "The co-hosts discussed tensions that flared between Mariella Frostrup and AJ Odudu on the show.",
+      "url": "https://www.bbc.co.uk/news/articles/c65y1k8qx7q4o",
+      "urlToImage": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/90cf/live/ea63a4e0-ea53-11f1-b220-b9f21129b546.jpg",
+      "publishedAt": "2026-11-27T14:06:20.99Z",
+      "content": "Frostrup apologised during an amicable conversation on Tuesday, and Odudu accepted, explaining it was \"triggering\" because \"it's a strong word to use in casual scenarios, particularly towards black w… [+1372 chars]"
+    },
+    {
+      "source": {
+        "id": "bbc-news",
+        "name": "BBC News"
+      },
+      "author": "BBC News",
+      "title": "DWP 'cyber incident' causes millions to lose access to benefits and pensions services",
+      "description": "The Department for Work and Pensions says some of its services were taken offline as a precaution.",
+      "url": "https://www.bbc.co.uk/news/articles/c8wy5p6pv2e2o",
+      "urlToImage": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/a6ef/live/2c353ff0-ea95-11f1-a094-5fdc692f3e33.jpg",
+      "publishedAt": "2026-11-27T08:34:17.382Z",
+      "content": "Millions of people have been left without access to online benefits and pensions services after the government said its system had been hit by a \"cyber incident\".\r\nDowning Street has not ruled out an… [+2436 chars]"
+    }
+  ]
+}
