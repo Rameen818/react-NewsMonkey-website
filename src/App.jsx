@@ -94,7 +94,7 @@ import{
  <Router>
 <NewsBar/>
  <Routes>
-<Route path="/" element={<News key="news" setProgress={setProgress}  country="us" type="Science" />} />
+<Route path="/" element={<News key="news" setProgress={setProgress}  country="us" type="General" />} />
 <Route path="/Business" element={<News key="business" setProgress={setProgress}  country="us" type="Business" />}/>
 <Route path="/Technology" element={<News key="technology" setProgress={setProgress}  country="us" type="Technology" />} />
 <Route path="/Sports" element={<News key="sports" setProgress={setProgress}  country="us" type="Sports" />} />

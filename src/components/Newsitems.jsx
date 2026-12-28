@@ -36,7 +36,7 @@ export default function Newsitems({ title, description, imageUrl, newsUrl, sourc
         
         {/* Optional: News Source Badge (Agar aapke paas source prop hai) */}
         {source && (
-          <span className="badge badge-neutral badge-sm absolute top-3 right-3 shadow-md font-medium max-w-[130px] truncate block">
+          <span className="badge badge-neutral badge-sm absolute top-3 right-3 shadow-md font-medium max-w-32.5 truncate block">
             {source}
           </span>
         )}

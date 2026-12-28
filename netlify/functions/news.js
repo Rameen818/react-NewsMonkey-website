@@ -1,10 +1,21 @@
-export async function handler(event) {
-  const { category = "general", country = "us", page = 1, pageSize = 6 } = event.queryStringParameters || {};
+export const handler = async (event) => {
+  const {
+    category = "general",
+    country = "us",
+    page = 1,
+    pageSize = 6,
+  } = event.queryStringParameters || {};
   const apiKey = process.env.GNEWS_API_KEY;
 
-  // GNews category ko lowercase mein accept karta hai (e.g., "general", "technology")
+  if (!apiKey) {
+    return {
+      statusCode: 500,
+      body: JSON.stringify({ error: "GNEWS_API_KEY missing in .env file" }),
+    };
+  }
+
   const cleanCategory = category.toLowerCase();
-  const url = `https://gnews.io{cleanCategory}&lang=en&country=${country}&max=${pageSize}&page=${page}&apikey=${apiKey}`;
+  const url = `https://gnews.io/api/v4/top-headlines?category=${cleanCategory}&lang=en&country=${country}&max=${pageSize}&page=${page}&apikey=${apiKey}`;
 
   try {
     const response = await fetch(url);
@@ -18,7 +29,7 @@ export async function handler(event) {
   } catch (error) {
     return {
       statusCode: 500,
-      body: JSON.stringify({ error: "Failed to fetch news" }),
+      body: JSON.stringify({ error: error.message }),
     };
   }
-}
+};
