@@ -62,7 +62,14 @@ import{
 // };
   return (
     <>
- {/* <Router>
+    {/* component bnya hn ... */}
+ <LoadingBar
+        color="blue" 
+        height={3}      
+        progress={progress} //is line ko hamari state se jod deta hai. 
+        // Jaise hi progress badhega, line aage chalegi
+   />
+     {/* <Router>
 
       <Hhero mode={mode} toogleMode={toogleMode} changeTheme={changeTheme} />
       <Halert alert="You Have an error!" />  */}
@@ -80,21 +87,15 @@ import{
           } />
         </Routes>
 </Router> */}
-{/* component bnya hn ... */}
- <LoadingBar
-        color="blue" 
-        height={3}      
-        progress={progress} //is line ko hamari state se jod deta hai. 
-        // Jaise hi progress badhega, line aage chalegi
-   />
+
 
 
 {/* news wli ka  */}
  <Router>
 <NewsBar/>
  <Routes>
-<Route path="/" element={<News key="news" setProgress={setProgress}  country="us" type="General" />} />
-<Route path="/Business" element={<News key="business" setProgress={setProgress}  country="us" type="Business" />} />
+<Route path="/" element={<News key="news" setProgress={setProgress}  country="us" type="Science" />} />
+<Route path="/Business" element={<News key="business" setProgress={setProgress}  country="us" type="Business" />}/>
 <Route path="/Technology" element={<News key="technology" setProgress={setProgress}  country="us" type="Technology" />} />
 <Route path="/Sports" element={<News key="sports" setProgress={setProgress}  country="us" type="Sports" />} />
 <Route path="/Science" element={<News key="science" setProgress={setProgress}  country="us" type="Science" />} />

@@ -7,15 +7,13 @@ export default function News(props) {
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
-  const [totalResults, setTotalResults] = useState(0);
+  const [hasMore, setHasMore] = useState(true);
   const pageSize = 6; // Ek page par 6 cards (2x3 grid)
-
-  // 1. Yahan upar API key ko variable mein lia hn ya dla hn
-  const apiKey = import.meta.env.VITE_NEWS_API;
 
   // 2. NAYA ADD KIYA: Category ka pehla letter capital karne ke liye
   const capitalize = (word) =>
     word ? word.charAt(0).toUpperCase() + word.slice(1) : "";
+
   // 3. UPDATE KIYA: Ye sirf shuru mein ya category badalne par chalega
   useEffect(() => {
     window.scrollTo(0, 0); // <-- YE LINE ADD KAREIN (Page ko wapas upar bhejne ke liye)
@@ -30,7 +28,7 @@ export default function News(props) {
       props.setProgress(10); // <-- 1. Line shuru hui
 
       setLoading(true);
-      const url = `https://newsapi.org/v2/top-headlines?country=${props.country}&category=${props.type}&apiKey=${apiKey}&page=1&pageSize=${pageSize}`;
+      const url = `/.netlify/functions/news?country=${props.country}&category=${props.type}&page=1&pageSize=${pageSize}`;
 
       try {
         // 1. Internet se data mangwane ki koshish karein
@@ -39,25 +37,15 @@ export default function News(props) {
         const data = await response.json();
         props.setProgress(70); // <-- 3. Data convert ho gaya
 
-        // 2. Data milne par states update karein
-        if (data.articles) {
-          setArticles(data.articles);
-        } else {
-          setArticles([]);
-        }
-
-        if (data.totalResults) {
-          setTotalResults(data.totalResults);
-        } else {
-          setTotalResults(0);
-        }
+        const newsList = data.articles || [];
+        setArticles(newsList);
+        // Agar 6 cards aaye hain toh iska matlab neeche aur news mojood hain
+        setHasMore(newsList.length === pageSize);
       } catch (error) {
-        // 3. Agar koi masla aaye to yahan pakrein
         console.error("Error:", error);
       } finally {
-        // 4. Data aaye ya error aaye, aakhir mein loading band kar dein
         setLoading(false);
-        props.setProgress(100); // <-- 4. Line poori ho kar khatam
+        props.setProgress(100);
       }
     };
 
@@ -69,13 +57,14 @@ export default function News(props) {
     const nextPage = page + 1;
     setPage(nextPage);
 
-    const url = `https://newsapi.org/v2/top-headlines?country=${props.country}&category=${props.type}&apiKey=${apiKey}&page=${nextPage}&pageSize=${pageSize}`;
+    const url = `/.netlify/functions/news?country=${props.country}&category=${props.type}&page=${nextPage}&pageSize=${pageSize}`;
     try {
       const response = await fetch(url);
       const data = await response.json();
-      // Purani news ke neeche nayi news jodne ke liye 'concat' use kiya
-      setArticles((prevArticles) => prevArticles.concat(data.articles || []));
-      setTotalResults(data.totalResults || 0);
+      const newsList = data.articles || [];
+
+      setArticles((prevArticles) => prevArticles.concat(newsList));
+      setHasMore(newsList.length === pageSize);
     } catch (error) {
       console.error("Error:", error);
     }
@@ -84,7 +73,7 @@ export default function News(props) {
   return (
     <div className="container mx-auto px-4 my-6">
       <h2 className="my-8 text-3xl font-bold text-center">
-        NewsMonkey - {props.type} News
+        NewsMonkey - {capitalize(props.type)} News
       </h2>
 
       {/* 1. Loading Spinner (DaisyUI) */}
@@ -111,34 +100,38 @@ export default function News(props) {
       <InfiniteScroll
         dataLength={articles.length}
         next={fetchMoreData}
-        hasMore={articles.length < totalResults}
+        hasMore={hasMore}
         loader={
           <div className="text-center my-8">
             <span className="loading loading-spinner loading-lg"></span>
           </div>
         }
-        // spniner show ky lia prop
       >
         <div className="container mx-auto px-4 my-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {articles.map((element, index) => (
-              <Newsitems
-                key={`${element.url}-${index}`}
-                title={element.title ? element.title : ""}
-                description={element.description ? element.description : ""}
-                imageUrl={element.urlToImage}
-                newsUrl={element.url}
-                source={element.source.name}
-                publishedAt={element.publishedAt}
-              />
-            ))}
+            {articles.map((element, index) => {
+              return (
+                <Newsitems
+                  key={`${element.url}-${index}`}
+                  title={element.title ? element.title : ""}
+                  description={element.description ? element.description : ""}
+                  imageUrl={element.image ? element.image : ""}
+                  newsUrl={element.url}
+                  source={element.source?.name || "News"}
+                  publishedAt={element.publishedAt || ""}
+                />
+              );
+            })}
           </div>
         </div>
       </InfiniteScroll>
     </div>
   );
 }
+
 News.propTypes = {
   country: PropTypes.string.isRequired,
   type: PropTypes.string.isRequired,
 };
+
+
